@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS PLAY - Gamehub</title>
+    <link rel="icon" href="/assets/Gemini_Generated_Image_mbedknmbedknmbed.jpeg">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        nexusBlack: '#090303',
+                        nexusCard: '#140808',
+                        nexusRed: '#dc2626',
+                        nexusBorder: '#2a1212'
+                    }
+                }
+            }
+        };
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Montserrat & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #090303;
+            background-image: radial-gradient(circle at 50% 0%, rgba(185, 28, 28, 0.18) 0%, rgba(9, 3, 3, 1) 62%);
+        }
+
+        .font-gaming {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #090303;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2a1212;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #dc2626;
+        }
+
+        .scrollbar-none::-webkit-scrollbar {
+            display: none;
+        }
+
+        .red-glow {
+            box-shadow: 0 0 22px rgba(220, 38, 38, 0.45);
+        }
+
+        .card-glow:hover {
+            box-shadow: 0 0 28px rgba(220, 38, 38, 0.24);
+        }
+
+        @keyframes heartPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.35); }
+            100% { transform: scale(1); }
+        }
+
+        .heart-pop {
+            animation: heartPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+    </style>
+    <link rel="stylesheet" href="streak.css">
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col selection:bg-nexusRed selection:text-white">
+
+    <!-- =======================================================================
+         STICKY TOP HEADER (NEXUS PLAY Aesthetic)
+         ======================================================================= -->
+    <header
+        class="h-20 bg-transparent absolute top-0 left-0 right-0 z-50 px-8 flex items-center justify-between border-b border-white/10 backdrop-blur-sm">
+        <!-- Left Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-8 text-xs font-semibold tracking-widest text-mutedGray">
+            <a href="/index.html" class="hover:text-creamText transition-colors">HOME</a>
+            <a href="#spotlightBanner" class="hover:text-creamText transition-colors">ABOUT</a>
+            <a href="/mission.html"
+                class="hover:text-creamText transition-colors">MISSIONS</a>
+        </nav>
+
+        <!-- Center Gaming Logo Monogram Badge -->
+        <a href="/index.html" class="absolute left-1/2 transform -translate-x-1/2 flex items-center justify-center">
+            <div
+                class="px-4 py-2 bg-black/40 border border-white/20 rounded-xl flex items-center space-x-2 shadow-lg backdrop-blur-md">
+                <span class="font-extrabold text-sm tracking-wider text-creamText">NEXUS</span>
+                <span
+                    class="font-extrabold text-sm tracking-wider text-accentRed drop-shadow-[0_0_8px_rgba(255,42,42,0.8)]">PLAY</span>
+            </div>
+        </a>
+
+        <!-- Right Navigation Links & Profile -->
+        <div class="flex items-center space-x-8 text-xs font-semibold tracking-widest text-mutedGray">
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#gamehubGridSection" class="hover:text-creamText transition-colors">ARMORY</a>
+                <a href="/factions.html"
+                    class="hover:text-creamText transition-colors">FACTIONS</a>
+            </nav>
+            <!-- <div class="flex items-center space-x-3 pl-4 border-l border-white/10">
+                <div
+                    class="w-8 h-8 rounded-full bg-gradient-to-tr from-accentRed to-rose-900 border border-white/20 flex items-center justify-center font-bold text-xs text-white shadow-md">
+                    JP
+                </div>
+            </div> -->
+            <!--Login-->
+            <button id="streakToggle" type="button" hidden aria-label="Open streak dashboard" class="nexus-streak-toggle"><i class="fa-solid fa-fire"></i><span id="navStreakCount">0</span></button>
+            
+            <div id="userArea" class="flex items-center gap-3">
+                <a href="/login.html" class="text-xs text-white font-bold hover:text-red-400">
+                    LOGIN
+                </a>
+                <a href="/signup.html" class="bg-red-600 text-white px-4 py-2 rounded-lg text-xs font-bold">
+                    SIGN UP
+                </a>
+            </div>
+
+
+        </div>
+    </header>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 bg-nexusCard border border-nexusRed/60 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-nexusRed"></i>
+        <span id="toastText" class="text-xs sm:text-sm font-medium">Updated</span>
+    </div>
+
+    <!-- =======================================================================
+         MAIN CONTENT: HERO / GAMEHUB SPOTLIGHT + CONTROLS + GAMES GRID
+         ======================================================================= -->
+    <main class="max-w-[1440px] mx-auto px-4 sm:px-8 pt-32 pb-8 flex-grow w-full space-y-8">
+
+        <!-- Hero / Gamehub Spotlight Banner -->
+        <section id="spotlightBanner" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#180707] via-nexusCard to-[#0d0404] border border-nexusBorder p-6 sm:p-10 shadow-2xl">
+            <div class="absolute -right-12 -top-12 w-72 h-72 rounded-full bg-nexusRed/10 blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="max-w-2xl space-y-3">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-nexusRed/15 border border-nexusRed/40 text-nexusRed text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                        <span>NEXUS PLAY GAMEHUB</span>
+                    </div>
+                    <h1 class="font-gaming text-3xl sm:text-5xl font-black tracking-tight text-white uppercase leading-tight">
+                        Central Arena For <span class="text-nexusRed drop-shadow-[0_0_12px_rgba(220,38,38,0.6)]">Top Games & Portals</span>
+                    </h1>
+                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-xl">
+                        Browse battle royales, competitive MOBAs, fast-paced shooters, indie hits, and instant browser portals in one unified hub. Save your favorites, filter by genre, or launch directly.
+                    </p>
+                </div>
+
+                <!-- Quick Stats Cards -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+                    <div class="bg-[#0b0404]/90 border border-nexusBorder rounded-2xl p-4 text-center">
+                        <div id="totalCatalogCount" class="font-gaming text-xl sm:text-2xl font-black text-white">14</div>
+                        <div class="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Titles</div>
+                    </div>
+                    <div class="bg-[#0b0404]/90 border border-nexusBorder rounded-2xl p-4 text-center">
+                        <div class="font-gaming text-xl sm:text-2xl font-black text-nexusRed">LIVE</div>
+                        <div class="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Servers</div>
+                    </div>
+                    <div class="bg-[#0b0404]/90 border border-nexusBorder rounded-2xl p-4 text-center">
+                        <div id="heroFavoritesCount" class="font-gaming text-xl sm:text-2xl font-black text-white">0</div>
+                        <div class="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Favorites</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search, Category Filter Chips, Sort & Favorites Toolbar -->
+        <section class="bg-nexusCard/80 border border-nexusBorder rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- Search Input -->
+                <div class="relative flex-grow max-w-md">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="searchInput" oninput="handleSearchChange(this.value)" placeholder="Search PUBG, Free Fire, Mobile Legends, Poki..."
+                        class="w-full bg-[#090303] border border-nexusBorder focus:border-nexusRed rounded-xl py-2.5 pl-10 pr-4 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none transition-all">
+                </div>
+
+                <!-- Right Controls: Favorites Filter & Sort Dropdown -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <button id="favoritesFilterBtn" type="button" onclick="toggleFavoritesOnly()"
+                        class="bg-[#090303] hover:bg-red-950/40 border border-nexusBorder px-4 py-2.5 rounded-xl text-xs font-bold text-slate-200 flex items-center space-x-2 transition-all">
+                        <i class="fa-solid fa-heart text-nexusRed"></i>
+                        <span>Favorites</span>
+                        <span id="favoritesBadge" class="bg-nexusRed text-white text-[11px] px-2 py-0.5 rounded-full font-extrabold">0</span>
+                    </button>
+
+                    <div class="flex items-center space-x-2">
+                        <label for="sortSelect" class="text-xs text-slate-400 font-medium">Sort:</label>
+                        <select id="sortSelect" onchange="handleSortChange(this.value)"
+                            class="bg-[#090303] border border-nexusBorder focus:border-nexusRed rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-200 focus:outline-none">
+                            <option value="featured">Featured Order</option>
+                            <option value="rating">Highest Rated</option>
+                            <option value="name">Name (A-Z)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Filter Chips -->
+            <div id="categoryChips" class="flex items-center space-x-2 overflow-x-auto pb-1 scrollbar-none">
+                <button type="button" data-category="All" onclick="selectCategory('All')" class="cat-chip px-4 py-2 rounded-xl text-xs font-bold bg-nexusRed text-white red-glow shrink-0 transition-all">
+                    All Games
+                </button>
+                <button type="button" data-category="Battle Royale" onclick="selectCategory('Battle Royale')" class="cat-chip px-4 py-2 rounded-xl text-xs font-semibold bg-[#090303] hover:bg-red-950/50 text-slate-300 border border-nexusBorder shrink-0 transition-all">
+                    Battle Royale
+                </button>
+                <button type="button" data-category="MOBA" onclick="selectCategory('MOBA')" class="cat-chip px-4 py-2 rounded-xl text-xs font-semibold bg-[#090303] hover:bg-red-950/50 text-slate-300 border border-nexusBorder shrink-0 transition-all">
+                    MOBA
+                </button>
+                <button type="button" data-category="FPS" onclick="selectCategory('FPS')" class="cat-chip px-4 py-2 rounded-xl text-xs font-semibold bg-[#090303] hover:bg-red-950/50 text-slate-300 border border-nexusBorder shrink-0 transition-all">
+                    FPS & Shooter
+                </button>
+                <button type="button" data-category="Casual/Indie" onclick="selectCategory('Casual/Indie')" class="cat-chip px-4 py-2 rounded-xl text-xs font-semibold bg-[#090303] hover:bg-red-950/50 text-slate-300 border border-nexusBorder shrink-0 transition-all">
+                    Casual & Indie
+                </button>
+            </div>
+        </section>
+
+        <!-- Featured & Trending Games Grid -->
+        <section id="gamehubGridSection" class="space-y-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2.5">
+                    <span class="w-1.5 h-6 bg-nexusRed rounded-full"></span>
+                    <h2 id="gridHeading" class="font-gaming text-lg sm:text-xl font-extrabold uppercase tracking-wider text-white">
+                        Featured & Trending Games
+                    </h2>
+                </div>
+                <span id="visibleCountLabel" class="text-xs text-slate-400 font-semibold">Showing 14 titles</span>
+            </div>
+
+            <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- Cards rendered dynamically via JavaScript -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden text-center py-16 bg-nexusCard border border-nexusBorder rounded-3xl space-y-3">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-[#090303] border border-nexusBorder flex items-center justify-center text-nexusRed text-2xl">
+                    <i class="fa-solid fa-gamepad"></i>
+                </div>
+                <h3 class="text-base font-bold text-white">No matching games or portals found</h3>
+                <p class="text-xs text-slate-400 max-w-sm mx-auto">Try clearing your search term, switching categories, or turning off the Favorites filter.</p>
+                <button type="button" onclick="resetAllFilters()" class="mt-2 bg-nexusRed hover:bg-red-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl red-glow transition-all">
+                    Reset Filters
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- =======================================================================
+         INTERACTIVE PREVIEW & LAUNCH MODAL (With Safe New-Tab Fallback)
+         ======================================================================= -->
+    <div id="launchModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-3 sm:p-6">
+        <div class="bg-nexusCard border border-nexusBorder w-full max-w-5xl h-[88vh] rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+
+            <!-- Modal Top Bar -->
+            <div class="px-5 sm:px-6 py-4 bg-[#0d0404] border-b border-nexusBorder flex items-center justify-between gap-3">
+                <div class="flex items-center space-x-3 min-w-0">
+                    <div id="modalIconBox" class="w-10 h-10 rounded-xl bg-nexusRed/20 border border-nexusRed/40 text-nexusRed flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 id="modalTitle" class="font-gaming text-base sm:text-lg font-extrabold text-white truncate">Game Title</h3>
+                        <p id="modalSubtitle" class="text-xs text-slate-400 truncate">Category • Platform</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-2 shrink-0">
+                    <a id="modalNewTabLink" href="#" target="_blank" rel="noopener noreferrer" class="bg-nexusRed hover:bg-red-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold flex items-center space-x-1.5 transition-all">
+                        <span>Open in New Tab</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                    <button type="button" onclick="closeLaunchModal()" aria-label="Close Modal" class="w-9 h-9 rounded-xl bg-[#180707] hover:bg-red-950 border border-nexusBorder text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-xmark text-base"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Body: Safe Fallback Shield + Optional Embed Frame -->
+            <div class="relative flex-grow bg-[#070202] flex flex-col items-center justify-center overflow-hidden">
+                <div id="embedFallbackPanel" class="z-10 max-w-lg mx-auto p-6 sm:p-8 text-center space-y-4">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-nexusRed/15 border border-nexusRed/40 text-nexusRed flex items-center justify-center text-2xl shadow-lg">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h4 id="fallbackHeading" class="font-gaming text-xl font-extrabold text-white uppercase">
+                        Launch Official Portal
+                    </h4>
+                    <p id="fallbackDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Many external games and portals block embedded frames for security, anti-cheat, or full-screen performance. Launch in a new tab for the best experience.
+                    </p>
+                    <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+                        <a id="fallbackLaunchBtn" href="#" target="_blank" rel="noopener noreferrer" class="bg-nexusRed hover:bg-red-700 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-xl red-glow flex items-center space-x-2 transition-all">
+                            <i class="fa-solid fa-play text-xs"></i>
+                            <span>Launch Now</span>
+                        </a>
+                        <button type="button" onclick="attemptIframeEmbed()" class="bg-[#160707] hover:bg-[#220a0a] text-slate-200 border border-nexusBorder font-semibold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all">
+                            Try Embed Preview
+                        </button>
+                    </div>
+                </div>
+
+                <iframe id="modalIframe" src="" title="Game Portal Preview" class="hidden w-full h-full border-0" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-5 sm:px-6 py-3 bg-[#0d0404] border-t border-nexusBorder flex items-center justify-between text-xs text-slate-400">
+                <span id="modalUrlPreview" class="truncate max-w-md">https://nexusplay.gg</span>
+                <span class="text-emerald-400 font-semibold shrink-0">
+                    <i class="fa-solid fa-circle-check mr-1"></i> Verified Destination
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- =======================================================================
+         FOOTER (NEXUS PLAY Aesthetic)
+         ======================================================================= -->
+         <footer id="footerNewsletter" class="bg-[#090303] border-t border-nexusBorder/90 mt-14 pt-10 pb-8">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+        
+                <!-- Top Row: Links Left + JOIN THE CONVERSATION Social Icons Right -->
+                <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 pb-8 border-b border-nexusBorder/80">
+                    <div class="flex flex-wrap items-center gap-6 sm:gap-10 text-xs sm:text-sm font-semibold text-slate-300">
+                        <a href="index.html" class="hover:text-nexusRed transition-colors">About</a>
+                        <a href="gamehub.html" class="hover:text-nexusRed transition-colors">Gamehub</a>
+                        <a href="#gamehubGridSection" class="hover:text-nexusRed transition-colors">Mode</a>
+                        <a href="#gamehubGridSection" class="hover:text-nexusRed transition-colors">ARMORY</a>
+                        <a href="factions.html" class="hover:text-nexusRed transition-colors">FACTIONS</a>
+                    </div>
+        
+                    <div class="flex flex-col items-start md:items-end space-y-3">
+                        <span class="font-gaming text-[11px] font-extrabold tracking-widest uppercase text-white">
+                            JOIN THE CONVERSATION
+                        </span>
+                        <div class="flex items-center space-x-3">
+                            <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X" class="w-10 h-10 rounded-full bg-[#120606] border border-nexusBorder hover:border-nexusRed text-slate-200 hover:text-white flex items-center justify-center transition-all">
+                                <i class="fa-brands fa-x-twitter text-sm"></i>
+                            </a>
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-[#120606] border border-nexusBorder hover:border-nexusRed text-slate-200 hover:text-white flex items-center justify-center transition-all">
+                                <i class="fa-brands fa-instagram text-sm"></i>
+                            </a>
+                            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-full bg-[#120606] border border-nexusBorder hover:border-nexusRed text-slate-200 hover:text-white flex items-center justify-center transition-all">
+                                <i class="fa-brands fa-facebook-f text-sm"></i>
+                            </a>
+                            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-10 h-10 rounded-full bg-[#120606] border border-nexusBorder hover:border-nexusRed text-slate-200 hover:text-white flex items-center justify-center transition-all">
+                                <i class="fa-brands fa-youtube text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+        
+                <!-- Middle Row: Newsletter Input + Send Button Left | Agreement Checkbox Right -->
+                <form onsubmit="handleNewsletterSubmit(event)" class="py-8 border-b border-nexusBorder/80 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-5">
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+                        <input type="email" id="newsletterEmail" required placeholder="Type your email.."
+                            class="w-full sm:w-80 bg-[#120606] border border-nexusBorder focus:border-nexusRed rounded-xl px-4 py-3.5 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none transition-all">
+                        <button type="submit" class="bg-nexusRed hover:bg-red-700 text-white font-bold text-xs sm:text-sm px-8 py-3.5 rounded-xl red-glow transition-all shrink-0">
+                            Send
+                        </button>
+                    </div>
+        
+                    <label class="flex items-center space-x-3 cursor-pointer select-none text-xs text-slate-300">
+                        <input type="checkbox" id="newsletterAgree" required class="w-4 h-4 rounded bg-white accent-nexusRed cursor-pointer">
+                        <span>I agree to receive emails and news about these game.</span>
+                    </label>
+                </form>
+        
+                <!-- Bottom Row: Copyright -->
+                <div class="pt-6 text-center text-xs text-slate-400">
+                    &copy; 2026 NEXUS PLAY. All rights reserved.
+                </div>
+            </div>
+        </footer>
+
+    <!-- =======================================================================
+         GAMEHUB JAVASCRIPT LOGIC
+         ======================================================================= -->
+    <script>
+        const STORAGE_KEY = 'nexus_gamehub_favorites_v1';
+
+        const gamehubCatalog = [
+            {
+                id: 'pubg-mobile',
+                name: 'PUBG Mobile',
+                category: 'Battle Royale',
+                platforms: ['Mobile'],
+                status: 'Trending',
+                rating: 4.9,
+                summary: 'High-stakes 100-player battle royale survival across tactical maps, ranked squads, and arcade modes.',
+                url: 'https://pubg.com/en/main',
+                icon: 'fa-crosshairs',
+                embeddable: false,
+                order: 1
+            },
+            {
+                id: 'free-fire',
+                name: 'Free Fire',
+                category: 'Battle Royale',
+                platforms: ['Mobile'],
+                status: 'Popular',
+                rating: 4.8,
+                summary: 'Fast-paced 10-minute survival matches featuring character skills, gloo wall tactics, and clash squad.',
+                url: 'https://ff.garena.com/en',
+                icon: 'fa-fire',
+                embeddable: false,
+                order: 2
+            },
+            {
+                id: 'cod-mobile',
+                name: 'Call of Duty Mobile',
+                category: 'FPS',
+                platforms: ['Mobile'],
+                status: 'Ranked Live',
+                rating: 4.9,
+                summary: 'Console-inspired gunsmith loadouts, classic multiplayer arenas, and large-scale battle royale.',
+                url: 'https://www.callofduty.com/',
+                icon: 'fa-gun',
+                embeddable: false,
+                order: 3
+            },
+            {
+                id: 'blood-strike',
+                name: 'Blood Strike',
+                category: 'FPS',
+                platforms: ['Mobile', 'PC'],
+                status: 'Trending',
+                rating: 4.7,
+                summary: 'Swift movement, striker abilities, and responsive shooting built for high-frame-rate action.',
+                url: 'https://www.blood-strike.com/',
+                icon: 'fa-bolt',
+                embeddable: false,
+                order: 4
+            },
+            {
+                id: 'combat-master',
+                name: 'Combat Master',
+                category: 'FPS',
+                platforms: ['Mobile', 'PC'],
+                status: 'Active',
+                rating: 4.6,
+                summary: 'Fluid parkour movement, crisp gunplay, and rapid arena skirmishes across mobile and desktop.',
+                url: 'https://store.steampowered.com/app/2281730/Combat_Master_Season_5/',
+                icon: 'fa-bullseye',
+                embeddable: false,
+                order: 5
+            },
+            {
+                id: 'farlight-84',
+                name: 'Farlight 84',
+                category: 'Battle Royale',
+                platforms: ['Mobile', 'PC'],
+                status: 'Popular',
+                rating: 4.7,
+                summary: 'Jetpack mobility, hero squad synergy, and armored vehicles in high-energy battle royale matches.',
+                url: 'https://farlight84.farlightgames.com/',
+                icon: 'fa-jet-fighter',
+                embeddable: false,
+                order: 6
+            },
+            {
+                id: 'new-state-mobile',
+                name: 'New State Mobile',
+                category: 'Battle Royale',
+                platforms: ['Mobile'],
+                status: 'Active',
+                rating: 4.5,
+                summary: 'Futuristic battle royale featuring drone delivery, weapon customization kits, and tactical vehicles.',
+                url: 'https://newstate.pubg.com/en',
+                icon: 'fa-drone',
+                embeddable: false,
+                order: 7
+            },
+            {
+                id: 'mobile-legends',
+                name: 'Mobile Legends',
+                category: 'MOBA',
+                platforms: ['Mobile'],
+                status: 'Popular',
+                rating: 4.8,
+                summary: 'Competitive 5v5 lane strategy, hero mastery, and teamfight clashes in the Land of Dawn.',
+                url: 'https://www.mobilelegends.com/',
+                icon: 'fa-shield-halved',
+                embeddable: false,
+                order: 8
+            },
+            {
+                id: 'wild-rift',
+                name: 'League of Legends: Wild Rift',
+                category: 'MOBA',
+                platforms: ['Mobile'],
+                status: 'Trending',
+                rating: 4.8,
+                summary: 'Tactical 5v5 MOBA combat tailored with dual-stick controls, iconic champions, and ranked tiers.',
+                url: 'https://wildrift.leagueoflegends.com/en-gb/',
+                icon: 'fa-khanda',
+                embeddable: false,
+                order: 9
+            },
+            {
+                id: 'honor-of-kings',
+                name: 'Honor of Kings',
+                category: 'MOBA',
+                platforms: ['Mobile'],
+                status: 'Popular',
+                rating: 4.7,
+                summary: 'Fast-paced 5v5 arena battles with diverse heroes, objective control, and team play.',
+                url: 'https://www.honorofkings.com/',
+                icon: 'fa-crown',
+                embeddable: false,
+                order: 10
+            },
+            {
+                id: 'pokemon-unite',
+                name: 'Pokémon Unite',
+                category: 'MOBA',
+                platforms: ['Mobile', 'Browser'],
+                status: 'Active',
+                rating: 4.6,
+                summary: 'Team-based goal-scoring MOBA battles featuring wild Pokémon capture and unite moves.',
+                url: 'https://unite.pokemon.com/',
+                icon: 'fa-star',
+                embeddable: false,
+                order: 11
+            },
+            {
+                id: 'deathloop',
+                name: 'Deathloop',
+                category: 'FPS',
+                platforms: ['PC'],
+                status: 'Featured',
+                rating: 4.7,
+                summary: 'Stylish time-loop action shooter where every run uncovers new targets, slabs, and routes.',
+                url: 'https://bethesda.net/en/game/deathloop',
+                icon: 'fa-hourglass-half',
+                embeddable: false,
+                order: 12
+            },
+            {
+                id: 'poki',
+                name: 'Poki',
+                category: 'Casual/Indie',
+                platforms: ['Browser'],
+                status: 'Instant Play',
+                rating: 4.9,
+                summary: 'Massive instant-play browser game hub with arcade, puzzle, racing, and party games.',
+                url: 'https://poki.com',
+                icon: 'fa-bolt-lightning',
+                embeddable: false,
+                order: 13
+            },
+            {
+                id: 'crazygames',
+                name: 'CrazyGames',
+                category: 'Casual/Indie',
+                platforms: ['Browser'],
+                status: 'Instant Play',
+                rating: 4.8,
+                summary: 'Browser-based gaming portal packed with IO arenas, stunts, shooters, and indie releases.',
+                url: 'https://www.crazygames.com',
+                icon: 'fa-gamepad',
+                embeddable: false,
+                order: 14
+            }
+        ];
+
+        // Application State
+        let activeCategory = 'All';
+        let searchQuery = '';
+        let favoritesOnly = false;
+        let sortMode = 'featured';
+        let activeModalItem = null;
+        let favoriteIds = loadFavorites();
+
+        function loadFavorites() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (err) {
+                return [];
+            }
+        }
+
+        function saveFavorites() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(favoriteIds));
+            } catch (err) {
+                // Ignore storage quota or privacy mode errors
+            }
+        }
+
+        function updateFavoriteCounters() {
+            const count = favoriteIds.length;
+            const badge = document.getElementById('favoritesBadge');
+            const heroCount = document.getElementById('heroFavoritesCount');
+            const totalCatalog = document.getElementById('totalCatalogCount');
+
+            if (badge) badge.textContent = count;
+            if (heroCount) heroCount.textContent = count;
+            if (totalCatalog) totalCatalog.textContent = gamehubCatalog.length;
+        }
+
+        function getFilteredAndSortedItems() {
+            const q = searchQuery.trim().toLowerCase();
+
+            const filtered = gamehubCatalog.filter((item) => {
+                const matchCategory = activeCategory === 'All' || item.category === activeCategory;
+                const matchFavorites = !favoritesOnly || favoriteIds.includes(item.id);
+                const matchQuery =
+                    !q ||
+                    item.name.toLowerCase().includes(q) ||
+                    item.category.toLowerCase().includes(q) ||
+                    item.summary.toLowerCase().includes(q) ||
+                    item.platforms.some((p) => p.toLowerCase().includes(q));
+
+                return matchCategory && matchFavorites && matchQuery;
+            });
+
+            return filtered.sort((a, b) => {
+                if (sortMode === 'rating') return b.rating - a.rating;
+                if (sortMode === 'name') return a.name.localeCompare(b.name);
+                return a.order - b.order;
+            });
+        }
+
+        function renderPlatformBadges(platforms) {
+            return platforms
+                .map(
+                    (plat) =>
+                        `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#090303] text-slate-300 border border-nexusBorder">${plat}</span>`
+                )
+                .join('');
+        }
+
+        function renderGamehubGrid() {
+            const grid = document.getElementById('gamesGrid');
+            const emptyState = document.getElementById('emptyState');
+            const visibleLabel = document.getElementById('visibleCountLabel');
+            const heading = document.getElementById('gridHeading');
+
+            updateFavoriteCounters();
+
+            const items = getFilteredAndSortedItems();
+            visibleLabel.textContent = `Showing ${items.length} ${items.length === 1 ? 'title' : 'titles'}`;
+
+            if (favoritesOnly) {
+                heading.textContent = 'Your Favorite Games & Portals';
+            } else if (activeCategory !== 'All') {
+                heading.textContent = `${activeCategory} Hub`;
+            } else {
+                heading.textContent = 'Featured & Trending Games';
+            }
+
+            grid.innerHTML = '';
+
+            if (items.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            items.forEach((item) => {
+                const isFav = favoriteIds.includes(item.id);
+                const card = document.createElement('article');
+                card.className =
+                    'bg-nexusCard/95 border border-nexusBorder hover:border-nexusRed/70 rounded-2xl p-5 flex flex-col justify-between transition-all duration-300 card-glow group';
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Top Row: Status Badge + Favorite Toggle -->
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-nexusRed/15 text-nexusRed border border-nexusRed/35">
+                                ${item.status}
+                            </span>
+
+                            <button type="button" onclick="toggleFavorite('${item.id}', this)" aria-label="Favorite ${item.name}"
+                                class="w-9 h-9 rounded-xl bg-[#090303] hover:bg-red-950/60 border border-nexusBorder flex items-center justify-center transition-all">
+                                <i class="fa-${isFav ? 'solid' : 'regular'} fa-heart text-nexusRed text-sm"></i>
+                            </button>
+                        </div>
+
+                        <!-- Icon + Title + Category -->
+                        <div class="flex items-start space-x-3.5 mb-3">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#260808] to-[#120404] border border-nexusBorder group-hover:border-nexusRed/50 flex items-center justify-center text-nexusRed text-xl shrink-0 transition-colors">
+                                <i class="fa-solid ${item.icon}"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h3 class="font-bold text-base text-white group-hover:text-red-400 transition-colors truncate">
+                                    ${item.name}
+                                </h3>
+                                <div class="flex items-center space-x-2 text-xs text-slate-400 mt-0.5">
+                                    <span>${item.category}</span>
+                                    <span>•</span>
+                                    <span class="text-amber-400 font-semibold">
+                                        <i class="fa-solid fa-star text-[10px]"></i> ${item.rating.toFixed(1)}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Summary -->
+                        <p class="text-xs text-slate-300/90 leading-relaxed line-clamp-2 mb-4">
+                            ${item.summary}
+                        </p>
+
+                        <!-- Platform Tags -->
+                        <div class="flex flex-wrap items-center gap-1.5 mb-5">
+                            ${renderPlatformBadges(item.platforms)}
+                        </div>
+                    </div>
+
+                    <!-- Card Actions -->
+                    <div class="pt-3.5 border-t border-nexusBorder/80 flex items-center gap-2">
+                        <button type="button" onclick="openLaunchModal('${item.id}')"
+                            class="flex-grow bg-nexusRed hover:bg-red-700 text-white font-bold text-xs py-2.5 px-3.5 rounded-xl flex items-center justify-center space-x-1.5 transition-all">
+                            <i class="fa-solid fa-play text-[10px]"></i>
+                            <span>Quick Launch</span>
+                        </button>
+                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" title="Open ${item.name} in new tab"
+                            class="w-10 h-10 rounded-xl bg-[#090303] hover:bg-[#1e0808] border border-nexusBorder text-slate-300 hover:text-white flex items-center justify-center transition-colors shrink-0">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        function toggleFavorite(id, btnEl) {
+            const exists = favoriteIds.includes(id);
+            if (exists) {
+                favoriteIds = favoriteIds.filter((itemId) => itemId !== id);
+                showToast('Removed from Favorites');
+            } else {
+                favoriteIds.push(id);
+                showToast('Added to Favorites');
+            }
+            saveFavorites();
+            renderGamehubGrid();
+
+            if (btnEl) {
+                const icon = btnEl.querySelector('i');
+                if (icon) {
+                    icon.classList.remove('heart-pop');
+                    void icon.offsetWidth;
+                    icon.classList.add('heart-pop');
+                }
+            }
+        }
+
+        function selectCategory(category) {
+            activeCategory = category;
+            document.querySelectorAll('.cat-chip').forEach((chip) => {
+                const isSelected = chip.getAttribute('data-category') === category;
+                chip.className = isSelected
+                    ? 'cat-chip px-4 py-2 rounded-xl text-xs font-bold bg-nexusRed text-white red-glow shrink-0 transition-all'
+                    : 'cat-chip px-4 py-2 rounded-xl text-xs font-semibold bg-[#090303] hover:bg-red-950/50 text-slate-300 border border-nexusBorder shrink-0 transition-all';
+            });
+            renderGamehubGrid();
+        }
+
+        function handleSearchChange(value) {
+            searchQuery = value || '';
+            renderGamehubGrid();
+        }
+
+        function handleSortChange(value) {
+            sortMode = value;
+            renderGamehubGrid();
+        }
+
+        function toggleFavoritesOnly() {
+            favoritesOnly = !favoritesOnly;
+            const favBtn = document.getElementById('favoritesFilterBtn');
+            if (favoritesOnly) {
+                favBtn.classList.add('border-nexusRed', 'bg-red-950/50', 'text-white');
+            } else {
+                favBtn.classList.remove('border-nexusRed', 'bg-red-950/50', 'text-white');
+            }
+            renderGamehubGrid();
+        }
+
+        function resetAllFilters() {
+            activeCategory = 'All';
+            searchQuery = '';
+            favoritesOnly = false;
+            sortMode = 'featured';
+
+            const searchInput = document.getElementById('searchInput');
+            const sortSelect = document.getElementById('sortSelect');
+            const favBtn = document.getElementById('favoritesFilterBtn');
+
+            if (searchInput) searchInput.value = '';
+            if (sortSelect) sortSelect.value = 'featured';
+            if (favBtn) favBtn.classList.remove('border-nexusRed', 'bg-red-950/50', 'text-white');
+
+            selectCategory('All');
+        }
+
+        // Modal Controls with Safe Fallback
+        function openLaunchModal(id) {
+            const item = gamehubCatalog.find((g) => g.id === id);
+            if (!item) return;
+
+            activeModalItem = item;
+
+            document.getElementById('modalTitle').textContent = item.name;
+            document.getElementById('modalSubtitle').textContent = `${item.category} • ${item.platforms.join(', ')}`;
+            document.getElementById('modalIconBox').innerHTML = `<i class="fa-solid ${item.icon}"></i>`;
+            document.getElementById('modalNewTabLink').href = item.url;
+            document.getElementById('fallbackLaunchBtn').href = item.url;
+            document.getElementById('modalUrlPreview').textContent = item.url;
+            document.getElementById('fallbackHeading').textContent = `Launch ${item.name}`;
+
+            const iframe = document.getElementById('modalIframe');
+            const fallbackPanel = document.getElementById('embedFallbackPanel');
+
+            iframe.src = '';
+            iframe.classList.add('hidden');
+            fallbackPanel.classList.remove('hidden');
+
+            const modal = document.getElementById('launchModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function attemptIframeEmbed() {
+            if (!activeModalItem) return;
+            const iframe = document.getElementById('modalIframe');
+            const fallbackPanel = document.getElementById('embedFallbackPanel');
+
+            fallbackPanel.classList.add('hidden');
+            iframe.classList.remove('hidden');
+            iframe.src = activeModalItem.url;
+            showToast('Attempting embed preview — use Open in New Tab if blocked.');
+        }
+
+        function closeLaunchModal() {
+            const modal = document.getElementById('launchModal');
+            const iframe = document.getElementById('modalIframe');
+            iframe.src = '';
+            iframe.classList.add('hidden');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            activeModalItem = null;
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        function handleNewsletterSubmit(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('newsletterEmail');
+            const agreeBox = document.getElementById('newsletterAgree');
+            if (!emailInput || !agreeBox || !agreeBox.checked) return;
+
+            showToast(`Subscribed ${emailInput.value.trim()} to NEXUS PLAY news.`);
+            event.target.reset();
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const banner = document.getElementById('toastBanner');
+            const text = document.getElementById('toastText');
+            if (!banner || !text) return;
+
+            text.textContent = message;
+            banner.classList.remove('translate-y-24', 'opacity-0');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                banner.classList.add('translate-y-24', 'opacity-0');
+            }, 2800);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLaunchModal();
+            }
+        });
+
+        document.getElementById('launchModal').addEventListener('click', (e) => {
+            if (e.target.id === 'launchModal') {
+                closeLaunchModal();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', renderGamehubGrid);
+    </script>
+
+    <!-- Supabase navbar authentication: keep in sync with index.html -->
+    <script type="module">
+        import { supabase } from "./supabase-config.js";
+
+        const userArea = document.getElementById("userArea");
+
+        async function updateNavbar() {
+            if (!userArea) return;
+            try {
+                const { data: { user }, error: userError } = await supabase.auth.getUser();
+                if (userError) throw userError;
+                if (!user) return; // Keep the existing LOGIN / SIGN UP links.
+
+                let profile = null;
+                try {
+                    const { data } = await supabase
+                        .from("profiles")
+                        .select("username")
+                        .eq("id", user.id)
+                        .single();
+                    profile = data;
+                } catch (profileError) {
+                    console.warn("Could not load profile username; using account metadata.", profileError);
+                }
+
+                const username = profile?.username || user.user_metadata?.username || "Player";
+                userArea.replaceChildren();
+
+                const name = document.createElement("span");
+                name.className = "text-xs text-white font-bold";
+                name.textContent = username;
+
+                const logout = document.createElement("button");
+                logout.type = "button";
+                logout.className = "bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg text-xs font-bold";
+                logout.textContent = "LOGOUT";
+                logout.addEventListener("click", async () => {
+                    logout.disabled = true;
+                    try {
+                        const { error } = await supabase.auth.signOut();
+                        if (error) throw error;
+                        window.location.href = "/login.html";
+                    } catch (error) {
+                        console.error("Logout failed:", error);
+                        alert(error?.message || "Logout failed. Please try again.");
+                        logout.disabled = false;
+                    }
+                });
+
+                userArea.append(name, logout);
+            } catch (error) {
+                // Leave LOGIN / SIGN UP visible if auth cannot be checked.
+                console.error("Could not check the current login session:", error);
+            }
+        }
+
+        updateNavbar();
+    </script>
+
+
+
+
+    <!-- Streak dashboard overlay -->
+    <div id="streakOverlay" class="nexus-streak-overlay" hidden>
+      <section class="nexus-streak-panel" role="dialog" aria-modal="true" aria-labelledby="streakHeading">
+        <div class="nexus-streak-head">
+          <div><p class="nexus-streak-eyebrow">NEXUSPLAY / PLAYER REWARDS</p><h2 id="streakHeading">YOUR <span>STREAK</span></h2></div>
+          <button id="streakClose" type="button" aria-label="Close streak dashboard"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="nexus-streak-hero"><i class="fa-solid fa-fire"></i><strong><span id="streakCurrent">0</span> DAYS</strong><p id="streakMessage">Launch a game to ignite your streak.</p></div>
+        <div class="nexus-streak-stats"><div><span>CURRENT STREAK</span><strong id="streakCurrentSmall">0</strong></div><div><span>PERSONAL BEST</span><strong id="streakBest">0</strong></div></div>
+        <h3>THIS WEEK <span>MON — SUN</span></h3><div id="streakWeek" class="nexus-streak-week"></div>
+        <h3>STREAK MILESTONES</h3><div id="streakMilestones" class="nexus-streak-milestones"></div>
+        <p id="streakError" class="nexus-streak-error" role="status"></p>
+        <p class="nexus-streak-footnote">One tracked game launch per day counts toward your streak (Pakistan time). External gameplay itself cannot be verified.</p>
+      </section>
+    </div>
+
+    <!-- JavaScript Data & Logic -->
+
+    <script type="module" src="streak.js"></script>
+</body>
+</html>

@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS PLAY - Missions & Objectives</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="/assets/Gemini_Generated_Image_mbedknmbedknmbed.jpeg">
+    <script>
+        // Configure custom dark obsidian and crimson color tokens for Tailwind
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        nexusBlack: '#090303',
+                        nexusObsidian: '#0b0c10',
+                        nexusCard: '#140808',
+                        nexusRed: '#dc2626',
+                        nexusCrimson: '#ff2a2a',
+                        nexusBorder: '#2a1212'
+                    }
+                }
+            }
+        };
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Montserrat, Outfit & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base obsidian background with subtle crimson radial spotlight */
+        body {
+            font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+            background-color: #090303;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.18) 0%, rgba(11, 12, 16, 0.96) 38%, rgba(9, 3, 3, 1) 70%);
+        }
+
+        .font-gaming {
+            font-family: 'Montserrat', 'Outfit', sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #090303;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2a1212;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #dc2626;
+        }
+
+        .scrollbar-none::-webkit-scrollbar {
+            display: none;
+        }
+
+        .red-glow {
+            box-shadow: 0 0 22px rgba(220, 38, 38, 0.45);
+        }
+
+        .card-glow:hover {
+            box-shadow: 0 0 28px rgba(255, 42, 42, 0.22);
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col selection:bg-nexusRed selection:text-white">
+
+    <!-- =======================================================================
+         PERSISTENT STICKY TOP HEADER (NEXUS PLAY Aesthetic)
+         ======================================================================= -->
+    <header
+        class="h-20 bg-transparent absolute top-0 left-0 right-0 z-50 px-8 flex items-center justify-between border-b border-white/10 backdrop-blur-sm">
+        <!-- Left Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-8 text-xs font-semibold tracking-widest text-mutedGray">
+            <a href="/index.html" class="hover:text-creamText transition-colors">HOME</a>
+            <a href="#missionsHeaderBanner" class="hover:text-creamText transition-colors">ABOUT</a>
+            <a href="#missionsHeaderBanner"
+                class="hover:text-creamText transition-colors">MISSIONS</a>
+        </nav>
+
+        <!-- Center Gaming Logo Monogram Badge -->
+        <div class="absolute left-1/2 transform -translate-x-1/2 flex items-center justify-center">
+            <div
+                class="px-4 py-2 bg-black/40 border border-white/20 rounded-xl flex items-center space-x-2 shadow-lg backdrop-blur-md">
+                <span class="font-extrabold text-sm tracking-wider text-creamText">NEXUS</span>
+                <span
+                    class="font-extrabold text-sm tracking-wider text-accentRed drop-shadow-[0_0_8px_rgba(255,42,42,0.8)]">PLAY</span>
+            </div>
+        </div>
+
+        <!-- Right Navigation Links & Profile -->
+        <div class="flex items-center space-x-8 text-xs font-semibold tracking-widest text-mutedGray">
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="/gamehub.html" class="hover:text-creamText transition-colors">ARMORY</a>
+                <a href="/factions.html"
+                    class="hover:text-creamText transition-colors">FACTIONS</a>
+            </nav>
+            <!-- <div class="flex items-center space-x-3 pl-4 border-l border-white/10">
+                <div
+                    class="w-8 h-8 rounded-full bg-gradient-to-tr from-accentRed to-rose-900 border border-white/20 flex items-center justify-center font-bold text-xs text-white shadow-md">
+                    JP
+                </div>
+            </div> -->
+            <!--Login-->
+            <button id="streakToggle" type="button" onclick="handleStreakBadgeClick()" aria-label="Show mission streak" class="px-3 py-2 rounded-xl bg-[#140808] hover:bg-red-950/50 border border-nexusBorder text-amber-400 flex items-center space-x-1.5 transition-all"><i class="fa-solid fa-fire text-nexusRed"></i><span id="navStreakCount">0</span></button>
+            
+            <div id="userArea" class="flex items-center gap-3">
+                <a href="/login.html" class="text-xs text-white font-bold hover:text-red-400">
+                    LOGIN
+                </a>
+                <a href="/signup.html" class="bg-red-600 text-white px-4 py-2 rounded-lg text-xs font-bold">
+                    SIGN UP
+                </a>
+            </div>
+
+
+        </div>
+    </header>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 bg-nexusCard border border-nexusRed/60 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-nexusRed"></i>
+        <span id="toastText" class="text-xs sm:text-sm font-medium">Mission updated</span>
+    </div>
+
+    <!-- =======================================================================
+         MAIN CONTENT: HERO BANNER + COMMAND SUMMARY + MISSIONS GRID
+         ======================================================================= -->
+    <main class="max-w-[1440px] mx-auto px-4 sm:px-8 pt-32 pb-8 flex-grow w-full space-y-8">
+
+        <!-- Missions Hero Banner -->
+        <section id="missionsHeaderBanner" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#190708] via-nexusCard to-[#0b0c10] border border-nexusBorder p-6 sm:p-10 shadow-2xl">
+            <div class="absolute -right-14 -top-14 w-80 h-80 rounded-full bg-nexusCrimson/10 blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
+                <div class="max-w-2xl space-y-3">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-nexusRed/15 border border-nexusRed/40 text-nexusRed text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-crosshairs"></i>
+                        <span>ACTIVE CONTRACTS & OPS</span>
+                    </div>
+                    <h1 class="font-gaming text-3xl sm:text-5xl font-black tracking-tight text-white uppercase leading-tight">
+                        Combat <span class="text-nexusRed drop-shadow-[0_0_12px_rgba(255,42,42,0.65)]">Missions</span> & Field Quests
+                    </h1>
+                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-xl">
+                        Track daily, weekly, and event objectives across your favorite battle royales, shooters, MOBAs, and action titles. Advance step progress, complete contracts, or reset all progress back to zero anytime.
+                    </p>
+                </div>
+
+                <!-- Reset Progress & Gamehub Controls -->
+                <div class="flex flex-wrap items-center gap-3 shrink-0">
+                    <button id="resetProgressBtn" type="button" onclick="resetMissionsProgress()"
+                        class="bg-[#0d0505] hover:bg-red-950/70 border border-nexusBorder hover:border-nexusRed text-white px-4 py-3 rounded-xl text-xs font-extrabold uppercase tracking-wider flex items-center space-x-2 transition-all">
+                        <i class="fa-solid fa-rotate-left text-nexusRed"></i>
+                        <span>Reset Progress</span>
+                    </button>
+                    <a href="index.html" class="bg-nexusRed hover:bg-red-700 text-white px-5 py-3 rounded-xl text-xs font-extrabold uppercase tracking-wider red-glow flex items-center space-x-2 transition-all">
+                        <i class="fa-solid fa-gamepad"></i>
+                        <span>Open Games</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Missions Command Summary Bar -->
+        <section class="bg-nexusCard/90 border border-nexusBorder rounded-2xl p-4 sm:p-6 space-y-5 shadow-xl">
+            <!-- Stats Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-[#090303] border border-nexusBorder rounded-2xl p-4 flex items-center justify-between">
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total XP Earned</div>
+                        <div id="totalXpDisplay" class="font-gaming text-2xl sm:text-3xl font-black text-white mt-1">0 XP</div>
+                    </div>
+                    <div class="w-11 h-11 rounded-xl bg-nexusRed/15 border border-nexusRed/40 text-nexusRed flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                </div>
+
+                <div class="bg-[#090303] border border-nexusBorder rounded-2xl p-4 flex items-center justify-between">
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Missions Completed</div>
+                        <div id="completedCountDisplay" class="font-gaming text-2xl sm:text-3xl font-black text-white mt-1">0 / 12</div>
+                    </div>
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                </div>
+
+                <div class="bg-[#090303] border border-nexusBorder rounded-2xl p-4 flex items-center justify-between">
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Active Streak</div>
+                        <div id="streakDisplay" class="font-gaming text-2xl sm:text-3xl font-black text-nexusRed mt-1">0 Days</div>
+                    </div>
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Tabs (All, Daily, Weekly, Event, Completed) + Search Input -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-3 border-t border-nexusBorder/80">
+                <!-- Filter Tabs -->
+                <div class="flex items-center space-x-2 overflow-x-auto pb-1 scrollbar-none" role="tablist" aria-label="Mission Filter Tabs">
+                    <button type="button" data-filter="All" onclick="setFilterTab('All')" class="mission-tab px-4 py-2 rounded-xl text-xs font-bold bg-nexusRed text-white red-glow shrink-0 transition-all">
+                        All
+                    </button>
+                    <button type="button" data-filter="Daily" onclick="setFilterTab('Daily')" class="mission-tab px-4 py-2 rounded-xl text-xs font-semibold bg-[#090303] hover:bg-red-950/50 text-slate-300 border border-nexusBorder shrink-0 transition-all">
+                        Daily
+                    </button>
+                    <button type="button" data-filter="Weekly" onclick="setFilterTab('Weekly')" class="mission-tab px-4 py-2 rounded-xl text-xs font-semibold bg-[#090303] hover:bg-red-950/50 text-slate-300 border border-nexusBorder shrink-0 transition-all">
+                        Weekly
+                    </button>
+                    <button type="button" data-filter="Event" onclick="setFilterTab('Event')" class="mission-tab px-4 py-2 rounded-xl text-xs font-semibold bg-[#090303] hover:bg-red-950/50 text-slate-300 border border-nexusBorder shrink-0 transition-all">
+                        Event
+                    </button>
+                    <button type="button" data-filter="Completed" onclick="setFilterTab('Completed')" class="mission-tab px-4 py-2 rounded-xl text-xs font-semibold bg-[#090303] hover:bg-red-950/50 text-slate-300 border border-nexusBorder shrink-0 transition-all">
+                        Completed
+                    </button>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full lg:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="missionSearchInput" oninput="setSearchQuery(this.value)" placeholder="Search game or mission..."
+                        class="w-full bg-[#090303] border border-nexusBorder focus:border-nexusRed rounded-xl py-2 pl-9 pr-3.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none transition-all">
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             INTERACTIVE MISSIONS GRID
+             =================================================================== -->
+        <section id="missionsGridSection" class="space-y-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2.5">
+                    <span class="w-1.5 h-6 bg-nexusRed rounded-full"></span>
+                    <h2 id="missionsSectionTitle" class="font-gaming text-lg sm:text-xl font-extrabold uppercase tracking-wider text-white">
+                        All Deployed Missions
+                    </h2>
+                </div>
+                <span id="visibleMissionsCount" class="text-xs text-slate-400 font-semibold">12 Missions</span>
+            </div>
+
+            <div id="missionsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                <!-- Cards dynamically rendered via JavaScript -->
+            </div>
+
+            <!-- Empty Filter State -->
+            <div id="emptyMissionsState" class="hidden text-center py-16 bg-nexusCard border border-nexusBorder rounded-3xl space-y-3">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-[#090303] border border-nexusBorder flex items-center justify-center text-nexusRed text-2xl">
+                    <i class="fa-solid fa-radar"></i>
+                </div>
+                <h3 class="text-base font-bold text-white">No missions match your filter</h3>
+                <p class="text-xs text-slate-400 max-w-sm mx-auto">Try another tab or clear your search filter to see available missions.</p>
+                <button type="button" onclick="resetFiltersOnly()" class="mt-2 bg-nexusRed hover:bg-red-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl red-glow transition-all">
+                    Reset Filters
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- =======================================================================
+         PERSISTENT FOOTER (NEXUS PLAY Aesthetic)
+         ======================================================================= -->
+    <footer id="footerNewsletter" class="bg-[#090303] border-t border-nexusBorder/90 mt-14 pt-10 pb-8">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+
+            <!-- Top Row: Links Left + JOIN THE CONVERSATION Social Icons Right -->
+            <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 pb-8 border-b border-nexusBorder/80">
+                <div class="flex flex-wrap items-center gap-6 sm:gap-10 text-xs sm:text-sm font-semibold text-slate-300">
+                    <a href="index.html" class="hover:text-nexusRed transition-colors">Home</a>
+                    <a href="gamehub.html" class="hover:text-nexusRed transition-colors">Gamehub</a>
+                    <a href="missions.html" class="hover:text-nexusRed transition-colors">Missions</a>
+                    <a href="factions.html" class="hover:text-nexusRed transition-colors">Factions</a>
+                    <a href="index.html#footerNewsletter" class="hover:text-nexusRed transition-colors">Media</a>
+                </div>
+
+                <div class="flex flex-col items-start md:items-end space-y-3">
+                    <span class="font-gaming text-[11px] font-extrabold tracking-widest uppercase text-white">
+                        JOIN THE CONVERSATION
+                    </span>
+                    <div class="flex items-center space-x-3">
+                        <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X" class="w-10 h-10 rounded-full bg-[#120606] border border-nexusBorder hover:border-nexusRed text-slate-200 hover:text-white flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-x-twitter text-sm"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-[#120606] border border-nexusBorder hover:border-nexusRed text-slate-200 hover:text-white flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-full bg-[#120606] border border-nexusBorder hover:border-nexusRed text-slate-200 hover:text-white flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-10 h-10 rounded-full bg-[#120606] border border-nexusBorder hover:border-nexusRed text-slate-200 hover:text-white flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-youtube text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Row: Newsletter Input + Send Button Left | Agreement Checkbox Right -->
+            <form onsubmit="handleNewsletterSubmit(event)" class="py-8 border-b border-nexusBorder/80 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-5">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+                    <input type="email" id="newsletterEmail" required placeholder="Type your email.."
+                        class="w-full sm:w-80 bg-[#120606] border border-nexusBorder focus:border-nexusRed rounded-xl px-4 py-3.5 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none transition-all">
+                    <button type="submit" class="bg-nexusRed hover:bg-red-700 text-white font-bold text-xs sm:text-sm px-8 py-3.5 rounded-xl red-glow transition-all shrink-0">
+                        Send
+                    </button>
+                </div>
+
+                <label class="flex items-center space-x-3 cursor-pointer select-none text-xs text-slate-300">
+                    <input type="checkbox" id="newsletterAgree" required class="w-4 h-4 rounded bg-white accent-nexusRed cursor-pointer">
+                    <span>I agree to receive emails and news about these game.</span>
+                </label>
+            </form>
+
+            <!-- Bottom Row: Copyright -->
+            <div class="pt-6 text-center text-xs text-slate-400">
+                &copy; 2026 NEXUS PLAY. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- =======================================================================
+         MISSIONS STATE, PROGRESS CONTROLS & LOCALSTORAGE LOGIC
+         ======================================================================= -->
+    <script>
+        // Exact localStorage key requested for persisting and clearing mission progress
+        const STORAGE_KEY = 'nexusplay_missions_v1';
+
+        // Master mission definitions across all 12 requested titles
+        const baseMissions = [
+            {
+                id: 'pubg-mobile-ops',
+                game: 'PUBG Mobile',
+                mode: 'Battle Royale',
+                cadence: 'Daily',
+                difficulty: 'Veteran',
+                title: 'Squad Circle & Loot Control',
+                objective: 'Finish 3 squad matches with strong zone rotations and top-tier loot.',
+                xpReward: 250,
+                target: 3,
+                icon: 'fa-crosshairs'
+            },
+            {
+                id: 'free-fire-clash',
+                game: 'Free Fire',
+                mode: 'Battle Royale',
+                cadence: 'Daily',
+                difficulty: 'Rookie',
+                title: 'Fast Drop & Gloo Cover',
+                objective: 'Play 4 fast-paced matches using tactical gloo walls in tight duels.',
+                xpReward: 200,
+                target: 4,
+                icon: 'fa-fire'
+            },
+            {
+                id: 'cod-ranked-ops',
+                game: 'Call of Duty',
+                mode: 'Multiplayer & BR',
+                cadence: 'Weekly',
+                difficulty: 'Pro',
+                title: 'Loadout & Objective Lock',
+                objective: 'Complete 5 multiplayer or battle royale matches with custom loadouts.',
+                xpReward: 400,
+                target: 5,
+                icon: 'fa-gun'
+            },
+            {
+                id: 'blood-strike-rush',
+                game: 'Blood Strike',
+                mode: 'Fast Shooter',
+                cadence: 'Daily',
+                difficulty: 'Veteran',
+                title: 'Striker Speed & Rebuy Run',
+                objective: 'Complete 3 high-mobility matches with active striker skills.',
+                xpReward: 220,
+                target: 3,
+                icon: 'fa-bolt'
+            },
+            {
+                id: 'combat-master-skirmish',
+                game: 'Combat Master',
+                mode: 'Arena FPS',
+                cadence: 'Weekly',
+                difficulty: 'Pro',
+                title: 'Fluid Movement & Precision',
+                objective: 'Finish 4 high-tempo arena matches focusing on movement and accuracy.',
+                xpReward: 350,
+                target: 4,
+                icon: 'fa-bullseye'
+            },
+            {
+                id: 'farlight-84-squad',
+                game: 'Farlight 84',
+                mode: 'Hero Battle Royale',
+                cadence: 'Event',
+                difficulty: 'Veteran',
+                title: 'Jetpack & Vehicle Assault',
+                objective: 'Chain jetpack boosts and vehicle pushes across 3 squad matches.',
+                xpReward: 450,
+                target: 3,
+                icon: 'fa-jet-fighter'
+            },
+            {
+                id: 'new-state-2051',
+                game: 'New State Mobile',
+                mode: 'Futuristic BR',
+                cadence: 'Weekly',
+                difficulty: 'Veteran',
+                title: 'Drone Drop & Tactical Kit',
+                objective: 'Complete 3 matches utilizing drone deliveries and weapon upgrades.',
+                xpReward: 320,
+                target: 3,
+                icon: 'fa-drone'
+            },
+            {
+                id: 'mobile-legends-5v5',
+                game: 'Mobile Legends',
+                mode: '5v5 MOBA',
+                cadence: 'Daily',
+                difficulty: 'Veteran',
+                title: 'Lane Push & Teamfight Sync',
+                objective: 'Play 3 5v5 matches coordinating lane pressure and major objectives.',
+                xpReward: 260,
+                target: 3,
+                icon: 'fa-shield-halved'
+            },
+            {
+                id: 'wild-rift-5v5',
+                game: 'League of Legends: Wild Rift',
+                mode: '5v5 MOBA',
+                cadence: 'Weekly',
+                difficulty: 'Pro',
+                title: 'Champion Combo & Vision',
+                objective: 'Complete 4 5v5 matches focusing on wave control and team objectives.',
+                xpReward: 420,
+                target: 4,
+                icon: 'fa-khanda'
+            },
+            {
+                id: 'honor-of-kings-5v5',
+                game: 'Honor of Kings',
+                mode: '5v5 MOBA',
+                cadence: 'Daily',
+                difficulty: 'Rookie',
+                title: 'Arena Clash & Turret Siege',
+                objective: 'Finish 3 5v5 matches pushing lanes with your team.',
+                xpReward: 210,
+                target: 3,
+                icon: 'fa-crown'
+            },
+            {
+                id: 'pokemon-unite-arena',
+                game: 'Pokemon Unite',
+                mode: 'Goal MOBA',
+                cadence: 'Event',
+                difficulty: 'Rookie',
+                title: 'Aeos Scoring & Final Push',
+                objective: 'Complete 3 quick or ranked matches scoring goals for your squad.',
+                xpReward: 300,
+                target: 3,
+                icon: 'fa-star'
+            },
+            {
+                id: 'deathloop-blackreef',
+                game: 'Deathloop',
+                mode: 'Time-Loop Action',
+                cadence: 'Event',
+                difficulty: 'Pro',
+                title: 'Loop Intel & Target Route',
+                objective: 'Complete 2 Blackreef runs uncovering clues and refining your path.',
+                xpReward: 500,
+                target: 2,
+                icon: 'fa-hourglass-half'
+            }
+        ];
+
+        // Build clean zeroed mission objects
+        function createZeroedMissions() {
+            return baseMissions.map((item) => ({
+                ...item,
+                current: 0,
+                completed: false
+            }));
+        }
+
+        // Application state
+        let missions = createZeroedMissions();
+        let streak = 0;
+        let activeFilter = 'All';
+        let searchQuery = '';
+
+        // Load saved progress from nexusplay_missions_v1 if present
+        function loadMissionsState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    missions = createZeroedMissions();
+                    streak = 0;
+                    return;
+                }
+
+                const parsed = JSON.parse(raw);
+                const savedMap = new Map(
+                    Array.isArray(parsed.missions)
+                        ? parsed.missions.map((m) => [m.id, m])
+                        : []
+                );
+
+                missions = baseMissions.map((base) => {
+                    const saved = savedMap.get(base.id);
+                    const completed = Boolean(saved && saved.completed);
+                    const rawCurrent = saved && typeof saved.current === 'number' ? saved.current : 0;
+                    const current = completed
+                        ? base.target
+                        : Math.max(0, Math.min(base.target, rawCurrent));
+
+                    return {
+                        ...base,
+                        current,
+                        completed
+                    };
+                });
+
+                streak = typeof parsed.streak === 'number' && parsed.streak >= 0
+                    ? Math.floor(parsed.streak)
+                    : 0;
+            } catch (err) {
+                missions = createZeroedMissions();
+                streak = 0;
+            }
+        }
+
+        // Persist current mission progress and streak under nexusplay_missions_v1
+        function saveMissionsState() {
+            try {
+                const payload = {
+                    streak,
+                    missions: missions.map((m) => ({
+                        id: m.id,
+                        current: m.current,
+                        completed: m.completed
+                    }))
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            } catch (err) {
+                // Ignore storage quota or private mode restrictions
+            }
+        }
+
+        // Recalculate and update Total XP, Completed Count, and Streak counters
+        function updateSummaryCounters() {
+            const totalXp = missions.reduce((sum, m) => (m.completed ? sum + m.xpReward : sum), 0);
+            const completedCount = missions.filter((m) => m.completed).length;
+            const safeStreak = Math.max(0, streak);
+
+            const xpEl = document.getElementById('totalXpDisplay');
+            const completedEl = document.getElementById('completedCountDisplay');
+            const streakEl = document.getElementById('streakDisplay');
+            const navStreakEl = document.getElementById('navStreakCount');
+            const mobileStreakEl = document.getElementById('mobileStreakCount');
+
+            if (xpEl) xpEl.textContent = `${totalXp.toLocaleString()} XP`;
+            if (completedEl) completedEl.textContent = `${completedCount} / ${missions.length}`;
+            if (streakEl) streakEl.textContent = `${safeStreak} ${safeStreak === 1 ? 'Day' : 'Days'}`;
+            if (navStreakEl) navStreakEl.textContent = String(safeStreak);
+            if (mobileStreakEl) mobileStreakEl.textContent = String(safeStreak);
+        }
+
+        function getDifficultyStyle(difficulty) {
+            if (difficulty === 'Pro') {
+                return 'bg-nexusRed/20 text-red-400 border-nexusRed/50';
+            }
+            if (difficulty === 'Veteran') {
+                return 'bg-amber-500/15 text-amber-300 border-amber-500/40';
+            }
+            return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
+        }
+
+        function getCadenceStyle(cadence) {
+            if (cadence === 'Event') {
+                return 'bg-purple-500/15 text-purple-300 border-purple-500/40';
+            }
+            if (cadence === 'Weekly') {
+                return 'bg-sky-500/15 text-sky-300 border-sky-500/40';
+            }
+            return 'bg-white/10 text-slate-200 border-white/15';
+        }
+
+        function getFilteredMissions() {
+            const q = searchQuery.trim().toLowerCase();
+
+            return missions.filter((m) => {
+                const matchesTab =
+                    activeFilter === 'All' ||
+                    (activeFilter === 'Completed' && m.completed) ||
+                    m.cadence === activeFilter;
+
+                const matchesSearch =
+                    !q ||
+                    m.game.toLowerCase().includes(q) ||
+                    m.mode.toLowerCase().includes(q) ||
+                    m.title.toLowerCase().includes(q) ||
+                    m.objective.toLowerCase().includes(q);
+
+                return matchesTab && matchesSearch;
+            });
+        }
+
+        // Render mission cards into the grid
+        function renderMissions() {
+            const grid = document.getElementById('missionsGrid');
+            const emptyState = document.getElementById('emptyMissionsState');
+            const visibleCount = document.getElementById('visibleMissionsCount');
+            const sectionTitle = document.getElementById('missionsSectionTitle');
+
+            updateSummaryCounters();
+
+            const filtered = getFilteredMissions();
+            if (visibleCount) {
+                visibleCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'Mission' : 'Missions'}`;
+            }
+            if (sectionTitle) {
+                sectionTitle.textContent =
+                    activeFilter === 'All' ? 'All Deployed Missions' : `${activeFilter} Missions`;
+            }
+
+            grid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            filtered.forEach((mission) => {
+                const current = Math.max(0, Math.min(mission.target, mission.current));
+                const percent = Math.round((current / mission.target) * 100);
+
+                const card = document.createElement('article');
+                card.className = `rounded-2xl p-5 flex flex-col justify-between transition-all duration-300 border card-glow ${
+                    mission.completed
+                        ? 'bg-[#120b0b]/95 border-emerald-500/40'
+                        : 'bg-nexusCard/95 border-nexusBorder hover:border-nexusRed/70'
+                }`;
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Top Row: Cadence & Difficulty Badges + XP Reward -->
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <div class="flex items-center flex-wrap gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border ${getCadenceStyle(mission.cadence)}">
+                                    ${mission.cadence}
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border ${getDifficultyStyle(mission.difficulty)}">
+                                    ${mission.difficulty}
+                                </span>
+                            </div>
+
+                            <span class="px-2.5 py-1 rounded-xl text-xs font-gaming font-extrabold bg-nexusRed/15 text-nexusRed border border-nexusRed/35 shrink-0">
+                                +${mission.xpReward} XP
+                            </span>
+                        </div>
+
+                        <!-- Game & Mission Title -->
+                        <div class="flex items-start space-x-3.5 mb-3">
+                            <div class="w-11 h-11 rounded-2xl bg-[#090303] border border-nexusBorder text-nexusRed flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid ${mission.icon}"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-red-400 truncate">
+                                    ${mission.game} <span class="text-slate-500">•</span> <span class="text-slate-400">${mission.mode}</span>
+                                </div>
+                                <h3 class="font-bold text-base text-white mt-0.5 leading-snug">
+                                    ${mission.title}
+                                </h3>
+                            </div>
+                        </div>
+
+                        <!-- Objective -->
+                        <p class="text-xs text-slate-300/90 leading-relaxed mb-5">
+                            ${mission.objective}
+                        </p>
+                    </div>
+
+                    <!-- Progress Bar + +1 / Complete / Undo Buttons -->
+                    <div class="pt-4 border-t border-nexusBorder/80 space-y-3.5">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-slate-400">Progress</span>
+                                <span class="${mission.completed ? 'text-emerald-400' : 'text-white'} font-bold">
+                                    ${current} / ${mission.target} (${percent}%)
+                                </span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full bg-[#090303] border border-nexusBorder overflow-hidden">
+                                <div class="h-full transition-all duration-300 ${
+                                    mission.completed ? 'bg-emerald-500' : 'bg-gradient-to-r from-nexusRed to-red-400'
+                                }" style="width: ${percent}%"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2">
+                            <!-- +1 Step Button -->
+                            <button type="button" onclick="incrementMission('${mission.id}')" ${mission.completed ? 'disabled' : ''}
+                                class="h-9 px-3.5 rounded-xl bg-[#090303] hover:bg-red-950/60 disabled:opacity-40 disabled:pointer-events-none border border-nexusBorder hover:border-nexusRed/60 text-white flex items-center space-x-1.5 text-xs font-bold transition-all">
+                                <i class="fa-solid fa-plus text-nexusRed text-[10px]"></i>
+                                <span>+1</span>
+                            </button>
+
+                            <!-- Complete / Undo Action Button -->
+                            ${
+                                mission.completed
+                                    ? `<button type="button" onclick="undoMission('${mission.id}')"
+                                           class="h-9 px-3.5 rounded-xl bg-emerald-500/15 hover:bg-amber-500/20 border border-emerald-500/40 hover:border-amber-400/50 text-emerald-300 hover:text-amber-300 flex items-center space-x-1.5 text-xs font-extrabold uppercase tracking-wider transition-all">
+                                           <i class="fa-solid fa-rotate-left text-[11px]"></i>
+                                           <span>Undo</span>
+                                       </button>`
+                                    : `<button type="button" onclick="completeMission('${mission.id}')"
+                                           class="h-9 px-4 rounded-xl bg-nexusRed hover:bg-red-700 text-white red-glow flex items-center space-x-1.5 text-xs font-extrabold uppercase tracking-wider transition-all">
+                                           <i class="fa-solid fa-check text-[11px]"></i>
+                                           <span>Complete</span>
+                                       </button>`
+                            }
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Increment a mission by +1 step; auto-completes at target
+        function incrementMission(id) {
+            const mission = missions.find((m) => m.id === id);
+            if (!mission || mission.completed) return;
+
+            mission.current = Math.min(mission.target, mission.current + 1);
+            if (mission.current >= mission.target) {
+                mission.current = mission.target;
+                mission.completed = true;
+                streak += 1;
+                showToast(`Completed "${mission.title}" (+${mission.xpReward} XP)!`);
+            } else {
+                showToast(`+1 progress on ${mission.game} (${mission.current}/${mission.target}).`);
+            }
+
+            saveMissionsState();
+            renderMissions();
+        }
+
+        // Mark a mission as completed immediately
+        function completeMission(id) {
+            const mission = missions.find((m) => m.id === id);
+            if (!mission || mission.completed) return;
+
+            mission.current = mission.target;
+            mission.completed = true;
+            streak += 1;
+
+            saveMissionsState();
+            renderMissions();
+            showToast(`Completed "${mission.title}" (+${mission.xpReward} XP)!`);
+        }
+
+        // Undo completion and step progress back to 0 for a single mission
+        function undoMission(id) {
+            const mission = missions.find((m) => m.id === id);
+            if (!mission || !mission.completed) return;
+
+            mission.completed = false;
+            mission.current = 0;
+            streak = Math.max(0, streak - 1);
+
+            saveMissionsState();
+            renderMissions();
+            showToast(`Undid "${mission.title}" — progress set to 0.`);
+        }
+
+        // Reset all mission progress and completed flags to 0 in memory, remove localStorage key, and re-render
+        function resetMissionsProgress() {
+            missions.forEach((m) => {
+                m.current = 0;
+                m.completed = false;
+            });
+            streak = 0;
+
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (err) {
+                // Ignore storage removal errors
+            }
+
+            renderMissions();
+            showToast('All mission progress, XP, and streak reset to 0.');
+        }
+
+        function setFilterTab(filterName) {
+            activeFilter = filterName;
+            document.querySelectorAll('.mission-tab').forEach((tab) => {
+                const isSelected = tab.getAttribute('data-filter') === filterName;
+                tab.className = isSelected
+                    ? 'mission-tab px-4 py-2 rounded-xl text-xs font-bold bg-nexusRed text-white red-glow shrink-0 transition-all'
+                    : 'mission-tab px-4 py-2 rounded-xl text-xs font-semibold bg-[#090303] hover:bg-red-950/50 text-slate-300 border border-nexusBorder shrink-0 transition-all';
+            });
+            renderMissions();
+        }
+
+        function setSearchQuery(value) {
+            searchQuery = value || '';
+            renderMissions();
+        }
+
+        function resetFiltersOnly() {
+            searchQuery = '';
+            const searchInput = document.getElementById('missionSearchInput');
+            if (searchInput) searchInput.value = '';
+            setFilterTab('All');
+        }
+
+        function handleStreakBadgeClick() {
+            const completedCount = missions.filter((m) => m.completed).length;
+            showToast(`Active Streak: ${streak} ${streak === 1 ? 'Day' : 'Days'} • ${completedCount}/${missions.length} missions done.`);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        function handleNewsletterSubmit(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('newsletterEmail');
+            const agreeBox = document.getElementById('newsletterAgree');
+            if (!emailInput || !agreeBox || !agreeBox.checked) return;
+
+            showToast(`Subscribed ${emailInput.value.trim()} to NEXUS PLAY news.`);
+            event.target.reset();
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const banner = document.getElementById('toastBanner');
+            const text = document.getElementById('toastText');
+            if (!banner || !text) return;
+
+            text.textContent = message;
+            banner.classList.remove('translate-y-24', 'opacity-0');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                banner.classList.add('translate-y-24', 'opacity-0');
+            }, 2800);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadMissionsState();
+            renderMissions();
+        });
+    </script>
+
+    <!-- Supabase navbar authentication: keep in sync with index.html -->
+    <script type="module">
+        import { supabase } from "./supabase-config.js";
+
+        const userArea = document.getElementById("userArea");
+
+        async function updateNavbar() {
+            if (!userArea) return;
+            try {
+                const { data: { user }, error: userError } = await supabase.auth.getUser();
+                if (userError) throw userError;
+                if (!user) return; // Keep the existing LOGIN / SIGN UP links.
+
+                let profile = null;
+                try {
+                    const { data } = await supabase
+                        .from("profiles")
+                        .select("username")
+                        .eq("id", user.id)
+                        .single();
+                    profile = data;
+                } catch (profileError) {
+                    console.warn("Could not load profile username; using account metadata.", profileError);
+                }
+
+                const username = profile?.username || user.user_metadata?.username || "Player";
+                userArea.replaceChildren();
+
+                const name = document.createElement("span");
+                name.className = "text-xs text-white font-bold";
+                name.textContent = username;
+
+                const logout = document.createElement("button");
+                logout.type = "button";
+                logout.className = "bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg text-xs font-bold";
+                logout.textContent = "LOGOUT";
+                logout.addEventListener("click", async () => {
+                    logout.disabled = true;
+                    try {
+                        const { error } = await supabase.auth.signOut();
+                        if (error) throw error;
+                        window.location.href = "/login.html";
+                    } catch (error) {
+                        console.error("Logout failed:", error);
+                        alert(error?.message || "Logout failed. Please try again.");
+                        logout.disabled = false;
+                    }
+                });
+
+                userArea.append(name, logout);
+            } catch (error) {
+                // Leave LOGIN / SIGN UP visible if auth cannot be checked.
+                console.error("Could not check the current login session:", error);
+            }
+        }
+
+        updateNavbar();
+    </script>
+
+</body>
+</html>

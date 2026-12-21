@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS PLAY - Gaming Video Grid</title>
+    <link rel="icon" href="/assets/Gemini_Generated_Image_mbedknmbedknmbed.jpeg">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        nexusBlack: '#090303',
+                        nexusCard: '#140808',
+                        nexusRed: '#dc2626',
+                        nexusBorder: '#2a1212'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #090303;
+            background-image: radial-gradient(circle at 50% 0%, rgba(185, 28, 28, 0.16) 0%, rgba(9, 3, 3, 1) 60%);
+        }
+        .font-gaming {
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #090303; }
+        ::-webkit-scrollbar-thumb { background: #2a1212; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
+
+        .red-glow {
+            box-shadow: 0 0 22px rgba(220, 38, 38, 0.45);
+        }
+        .like-pop {
+            animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.35); }
+            100% { transform: scale(1); }
+        }
+    </style>
+    <link rel="stylesheet" href="streak.css">
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col selection:bg-nexusRed selection:text-white">
+
+    <header
+        class="h-20 bg-transparent absolute top-0 left-0 right-0 z-50 px-8 flex items-center justify-between border-b border-white/10 backdrop-blur-sm">
+        <!-- Left Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-8 text-xs font-semibold tracking-widest text-mutedGray">
+            <a href="/index.html" class="hover:text-creamText transition-colors">HOME</a>
+            <a href="#videosGridSection" class="hover:text-creamText transition-colors">ABOUT</a>
+            <a href="/mission.html"
+                class="hover:text-creamText transition-colors">MISSIONS</a>
+        </nav>
+
+        <!-- Center Gaming Logo Monogram Badge -->
+        <div class="absolute left-1/2 transform -translate-x-1/2 flex items-center justify-center">
+            <div
+                class="px-4 py-2 bg-black/40 border border-white/20 rounded-xl flex items-center space-x-2 shadow-lg backdrop-blur-md">
+                <span class="font-extrabold text-sm tracking-wider text-creamText">NEXUS</span>
+                <span
+                    class="font-extrabold text-sm tracking-wider text-accentRed drop-shadow-[0_0_8px_rgba(255,42,42,0.8)]">PLAY</span>
+            </div>
+        </div>
+
+        <!-- Right Navigation Links & Profile -->
+        <div class="flex items-center space-x-8 text-xs font-semibold tracking-widest text-mutedGray">
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#videosGridSection" class="hover:text-creamText transition-colors">ARMORY</a>
+                <a href="/factions.html"
+                    class="hover:text-creamText transition-colors">FACTIONS</a>
+            </nav>
+            <!-- <div class="flex items-center space-x-3 pl-4 border-l border-white/10">
+                <div
+                    class="w-8 h-8 rounded-full bg-gradient-to-tr from-accentRed to-rose-900 border border-white/20 flex items-center justify-center font-bold text-xs text-white shadow-md">
+                    JP
+                </div>
+            </div> -->
+            <!--Login-->
+            <button id="streakToggle" type="button" hidden aria-label="Open streak dashboard" class="nexus-streak-toggle"><i class="fa-solid fa-fire"></i><span id="navStreakCount">0</span></button>
+            
+            <div id="userArea" class="flex items-center gap-3">
+                <a href="/login.html" class="text-xs text-white font-bold hover:text-red-400">
+                    LOGIN
+                </a>
+                <a href="/signup.html" class="bg-red-600 text-white px-4 py-2 rounded-lg text-xs font-bold">
+                    SIGN UP
+                </a>
+            </div>
+
+
+        </div>
+    </header>
+
+    <!-- =======================================================================
+         MAIN 3-COLUMN YOUTUBE HOME GRID
+         ======================================================================= -->
+    <main id="videosGridSection" class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-32 pb-6 flex-grow w-full">
+        
+        <!-- 3-Column YouTube Home Style Grid -->
+        <div id="youtubeCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-7">
+            <!-- Cards rendered automatically from youtubeVideos array below -->
+        </div>
+
+    </main>
+
+    <!-- =======================================================================
+         FOOTER (NEXUS PLAY Style)
+         ======================================================================= -->
+    <footer id="footerNewsletter" class="bg-[#090303] border-t border-nexusBorder/90 mt-14 pt-10 pb-8">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+            
+            <!-- Top Row: Links Left + JOIN THE CONVERSATION Right -->
+            <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 pb-8 border-b border-nexusBorder/80">
+                <div class="flex flex-wrap items-center gap-6 sm:gap-10 text-xs sm:text-sm font-semibold text-slate-300">
+                    <a href="#videosGridSection" class="hover:text-nexusRed transition-colors">About</a>
+                    <a href="/gamehub.html" class="hover:text-nexusRed transition-colors">Gamehub</a>
+                    <a href="#videosGridSection" class="hover:text-nexusRed transition-colors">Modes</a>
+                    <a href="#videosGridSection" class="hover:text-nexusRed transition-colors">ARMORY</a>
+                    <a href="/factions.html" class="hover:text-nexusRed transition-colors">FACTIONS</a>
+                </div>
+
+                <div class="flex flex-col items-start md:items-end space-y-3">
+                    <span class="font-gaming text-[11px] font-extrabold tracking-widest uppercase text-white">
+                        JOIN THE CONVERSATION
+                    </span>
+                    <div class="flex items-center space-x-3">
+                        <a href="https://x.com" target="_blank" aria-label="X" class="w-10 h-10 rounded-full bg-[#120606] border border-nexusBorder hover:border-nexusRed text-slate-200 hover:text-white flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-x-twitter text-sm"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" aria-label="Instagram" class="w-10 h-10 rounded-full bg-[#120606] border border-nexusBorder hover:border-nexusRed text-slate-200 hover:text-white flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" aria-label="Facebook" class="w-10 h-10 rounded-full bg-[#120606] border border-nexusBorder hover:border-nexusRed text-slate-200 hover:text-white flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" aria-label="YouTube" class="w-10 h-10 rounded-full bg-[#120606] border border-nexusBorder hover:border-nexusRed text-slate-200 hover:text-white flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-youtube text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Row: Email Input + Send Button Left | Checkbox Right -->
+            <form onsubmit="event.preventDefault(); alert('Subscribed to NEXUS PLAY!'); this.reset();" class="py-8 border-b border-nexusBorder/80 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-5">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+                    <input type="email" required placeholder="Type your email.." 
+                        class="w-full sm:w-80 bg-[#120606] border border-nexusBorder focus:border-nexusRed rounded-xl px-4 py-3.5 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none transition-all">
+                    <button type="submit" class="bg-nexusRed hover:bg-red-700 text-white font-bold text-xs sm:text-sm px-8 py-3.5 rounded-xl red-glow transition-all shrink-0">
+                        Send
+                    </button>
+                </div>
+
+                <label class="flex items-center space-x-3 cursor-pointer select-none text-xs text-slate-300">
+                    <input type="checkbox" required class="w-4 h-4 rounded bg-white accent-nexusRed cursor-pointer">
+                    <span>I agree to receive emails and news about these game.</span>
+                </label>
+            </form>
+
+            <!-- Bottom Copyright -->
+            <div class="pt-6 text-center text-xs text-slate-400">
+                &copy; 2026 NEXUS PLAY. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- YouTube IFrame Player API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    <script>
+        /* =========================================================================
+           YAHAN HAR GAME KE `link` MEIN APNA YOUTUBE VIDEO LINK PASTE KAREIN
+           ========================================================================= */
+        const youtubeVideos = [
+            {
+                game: "1. PUBG Mobile",
+                title: "PUBG Mobile Live Stream | Pro Gameplay, Sensitivity & Squad Clutches",
+                channel: "PUBG Mobile Hub",
+                badge: "LIVE",
+                stats: "3.3K watching • 36 min ago",
+                link: "https://www.youtube.com/live/WvhHXJ74vw8?si=OtCVMkWmeFaa9c5T",
+                likes: 245,
+                liked: false
+            },
+            {
+                game: "2. Free Fire",
+                title: "Free Fire Tutorial | One-Tap Headshot Tricks, Custom HUD & Movement",
+                channel: "Free Fire Academy",
+                badge: "13:47",
+                stats: "18.6K views • 52 min ago",
+                link: "https://youtu.be/z4tnQRLmFlU?si=WEsxq4KOCg8D2AY4",
+                likes: 190,
+                liked: false
+            },
+            {
+                game: "3. Call of Duty Mobile",
+                title: "Call of Duty Mobile Tutorial | Best Gunsmith Loadouts & Ranked Tips",
+                channel: "COD Mobile Pro",
+                badge: "10:23",
+                stats: "14.1K views • 1h ago",
+                link: "https://youtu.be/cDvHd4QjGLw?si=L4hisMmfOk9n6B2T",
+                likes: 168,
+                liked: false
+            },
+            {
+                game: "4. Blood Strike",
+                title: "Blood Strike Tutorial | Fast Movement, Striker Combos & Aim Guide",
+                channel: "Blood Strike Zone",
+                badge: "11:57",
+                stats: "9.2K views • 1h ago",
+                link: "https://youtu.be/MOZhGYpdQjk?si=CMxf9pUhbC7Z04Hq",
+                likes: 132,
+                liked: false
+            },
+            {
+                game: "5. Combat Master",
+                title: "Combat Master Tutorial | Fast FPS Movement, Recoil & Settings Guide",
+                channel: "Combat Master FPS",
+                badge: "09:23",
+                stats: "7.8K views • 1h ago",
+                link: "https://youtu.be/OJCz7XOArTY?si=b_keGH5bkcWyPnYU",
+                likes: 114,
+                liked: false
+            },
+            {
+                game: "6. Farlight 84",
+                title: "Farlight 84 | Jetpack Combos, Hero Synergy & Pro Squad Guide",
+                channel: "Battle Royale Arena",
+                badge: "16:02",
+                stats: "11.9K views • 2h ago",
+                link: "https://youtu.be/ED-xTwlbJ6w?si=E5HhMNafERSb67Wd",
+                likes: 156,
+                liked: false
+            },
+            {
+                game: "7. New State Mobile",
+                title: "New State Mobile | Drone Store, Green Flare & Pro Ranked Tactics",
+                channel: "New State Tactics",
+                badge: "15:14",
+                stats: "10.4K views • 2h ago",
+                link: "https://youtu.be/KX1UcRO0iqM?si=EVldVwjMwE31_niD",
+                likes: 148,
+                liked: false
+            },
+            {
+                game: "8. Mobile Legends",
+                title: "Mobile Legends: Bang Bang | Pro Hero Builds, Lane Rotations & Ranked Guide",
+                channel: "MLBB Pro Arena",
+                badge: "14:25",
+                stats: "15.4K views • 3h ago",
+                link: "https://www.youtube.com/live/_hhpgubSHOY?si=Rcr6yYfhgoFwum3i",
+                likes: 184,
+                liked: false
+            },
+            {
+                game: "9. League of Legends",
+                title: "League of Legends | Champion Combos, Macro Play & Pro Guide",
+                channel: "Rift Tactics Hub",
+                badge: "18:40",
+                stats: "22.1K views • 4h ago",
+                link: "https://youtu.be/Eqs2YTZkoTk?si=ht4l89cn5Gjb_sf2",
+                likes: 230,
+                liked: false
+            },
+            {
+                game: "10. Honor of Kings",
+                title: "Honor of Kings | Best Heroes, Teamfight Tips & Ranked Tutorial",
+                channel: "Kings Arena TV",
+                badge: "12:18",
+                stats: "9.7K views • 5h ago",
+                link: "https://youtu.be/jcch-yyBIEQ?si=qQlF4MTOlVl9ujt_",
+                likes: 142,
+                liked: false
+            },
+            {
+                game: "11. Pokémon Unite",
+                title: "Pokémon Unite | Best Held Items, Objective Control & Pro Guide",
+                channel: "Aeos Island Pro",
+                badge: "11:09",
+                stats: "8.3K views • 6h ago",
+                link: "https://youtu.be/j_IPniy6me0?si=XJGR-b84uZw-Xffn",
+                likes: 121,
+                liked: false
+            },
+            {
+                game: "12. Deathloop",
+                title: "Deathloop | Visionary Assassination Routes, Slabs & Walkthrough",
+                channel: "Blackreef Guides",
+                badge: "19:52",
+                stats: "6.8K views • 7h ago",
+                link: "https://youtu.be/sIbb2RVwQug?si=LVS_jLc1zrTiN8of",
+                likes: 109,
+                liked: false
+            }
+        ];
+
+        const players = {};
+        let apiReady = false;
+
+        // Supports watch?v=, youtu.be/, /live/, /shorts/, /embed/
+        function getYouTubeId(url) {
+            if (!url) return null;
+            const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|live|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+            const match = url.match(regExp);
+            return match ? match[1] : null;
+        }
+
+        function renderCards() {
+            const grid = document.getElementById('youtubeCardsGrid');
+            grid.innerHTML = '';
+
+            youtubeVideos.forEach((item, index) => {
+                const vidId = getYouTubeId(item.link) || 'WvhHXJ74vw8';
+                const thumbUrl = `https://img.youtube.com/vi/${vidId}/hqdefault.jpg`;
+
+                const card = document.createElement('div');
+                card.className = "group flex flex-col rounded-xl overflow-hidden transition-all";
+
+                card.innerHTML = `
+                    <!-- 16:9 Thumbnail / Live In-Page Video Player -->
+                    <div id="box-${index}" onclick="startVideo(${index})" class="relative aspect-video w-full bg-black rounded-xl overflow-hidden border border-nexusBorder cursor-pointer">
+                        
+                        <!-- Thumbnail View (Before Play) -->
+                        <div id="thumb-wrap-${index}" class="relative w-full h-full">
+                            <img src="${thumbUrl}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            
+                            <!-- Center Play Icon on Hover -->
+                            <div class="absolute inset-0 bg-black/25 group-hover:bg-black/45 transition-all flex items-center justify-center">
+                                <div class="w-12 h-12 rounded-full bg-nexusRed/90 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-play ml-0.5 text-base"></i>
+                                </div>
+                            </div>
+
+                            <!-- Top-Left Game Tag -->
+                            <span class="absolute top-2 left-2 bg-black/80 text-white text-[10px] font-bold px-2 py-0.5 rounded">
+                                ${item.game}
+                            </span>
+
+                            <!-- Bottom-Right Duration / LIVE Badge -->
+                            <span class="absolute bottom-2 right-2 ${item.badge === 'LIVE' ? 'bg-nexusRed text-white' : 'bg-black/85 text-white'} text-[11px] font-extrabold px-1.5 py-0.5 rounded">
+                                ${item.badge}
+                            </span>
+                        </div>
+
+                        <!-- YouTube Player Container (Appears on Click & Plays In-Page) -->
+                        <div id="player-${index}" class="hidden w-full h-full"></div>
+                    </div>
+
+                    <!-- YouTube Card Footer Row -->
+                    <div class="pt-2.5 px-0.5 flex items-start justify-between gap-2">
+                        <div class="flex items-start space-x-2.5 min-w-0">
+                            <!-- Channel Badge -->
+                            <div onclick="startVideo(${index})" class="w-9 h-9 rounded-full bg-[#1a0909] border border-nexusBorder flex items-center justify-center text-[10px] font-black text-nexusRed shrink-0 mt-0.5 cursor-pointer">
+                                ${item.badge === 'LIVE' ? 'LIVE' : 'YT'}
+                            </div>
+
+                            <!-- Title + Channel + Views/Time -->
+                            <div class="min-w-0">
+                                <h3 onclick="startVideo(${index})" class="text-[13px] sm:text-sm font-bold text-white line-clamp-2 leading-snug cursor-pointer hover:text-red-400 transition-colors">
+                                    ${item.title}
+                                </h3>
+                                <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5 flex items-center flex-wrap gap-x-1.5">
+                                    <span class="truncate">${item.channel}</span>
+                                    <i class="fa-solid fa-circle-check text-[10px] text-slate-400"></i>
+                                    <span>•</span>
+                                    <span>${item.stats}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Action Controls: Mute, Like, Open YouTube Link -->
+                        <div class="flex items-center space-x-1.5 shrink-0 pt-0.5">
+                            <button onclick="toggleCardMute(${index})" id="mute-btn-${index}" title="Mute / Unmute" class="w-7 h-7 rounded-lg bg-[#140808] hover:bg-red-950 border border-nexusBorder text-slate-300 hover:text-white flex items-center justify-center text-xs transition-all">
+                                <i id="mute-icon-${index}" class="fa-solid fa-volume-high"></i>
+                            </button>
+
+                            <button onclick="toggleCardLike(${index})" id="like-btn-${index}" title="Like Video" class="h-7 px-2 rounded-lg bg-[#140808] hover:bg-red-950 border border-nexusBorder ${item.liked ? 'text-nexusRed border-nexusRed/50' : 'text-slate-300'} flex items-center space-x-1 text-xs font-bold transition-all">
+                                <i id="like-icon-${index}" class="${item.liked ? 'fa-solid' : 'fa-regular'} fa-heart text-nexusRed"></i>
+                                <span id="like-num-${index}">${item.likes}</span>
+                            </button>
+
+                            <a href="${item.link}" target="_blank" title="Open Video Link on YouTube" class="w-7 h-7 rounded-lg bg-[#140808] hover:bg-nexusRed border border-nexusBorder text-slate-300 hover:text-white flex items-center justify-center text-xs transition-all">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        function onYouTubeIframeAPIReady() {
+            apiReady = true;
+        }
+
+        function startVideo(index) {
+            const vidId = getYouTubeId(youtubeVideos[index].link);
+            if (!vidId) return;
+
+            // Pause any other active player
+            Object.keys(players).forEach(key => {
+                if (Number(key) !== index && players[key] && typeof players[key].pauseVideo === 'function') {
+                    players[key].pauseVideo();
+                }
+            });
+
+            document.getElementById(`thumb-wrap-${index}`).classList.add('hidden');
+            document.getElementById(`player-${index}`).classList.remove('hidden');
+
+            if (players[index] && typeof players[index].playVideo === 'function') {
+                players[index].playVideo();
+            } else if (apiReady && window.YT && window.YT.Player) {
+                players[index] = new YT.Player(`player-${index}`, {
+                    height: '100%',
+                    width: '100%',
+                    videoId: vidId,
+                    playerVars: {
+                        'autoplay': 1,
+                        'playsinline': 1,
+                        'rel': 0,
+                        'modestbranding': 1
+                    }
+                });
+            } else {
+                document.getElementById(`player-${index}`).innerHTML = `
+                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/${vidId}?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                `;
+            }
+        }
+
+        function toggleCardMute(index) {
+            if (!players[index]) {
+                startVideo(index);
+            }
+
+            const icon = document.getElementById(`mute-icon-${index}`);
+            const player = players[index];
+
+            if (player && typeof player.isMuted === 'function') {
+                if (player.isMuted()) {
+                    player.unMute();
+                    icon.className = 'fa-solid fa-volume-high text-amber-400';
+                } else {
+                    player.mute();
+                    icon.className = 'fa-solid fa-volume-xmark text-nexusRed';
+                }
+            } else {
+                icon.classList.toggle('fa-volume-high');
+                icon.classList.toggle('fa-volume-xmark');
+                icon.classList.toggle('text-nexusRed');
+            }
+        }
+
+        function toggleCardLike(index) {
+            const item = youtubeVideos[index];
+            item.liked = !item.liked;
+            item.likes += item.liked ? 1 : -1;
+
+            const icon = document.getElementById(`like-icon-${index}`);
+            const num = document.getElementById(`like-num-${index}`);
+            const btn = document.getElementById(`like-btn-${index}`);
+
+            num.innerText = item.likes;
+            if (item.liked) {
+                icon.className = 'fa-solid fa-heart text-nexusRed like-pop';
+                btn.classList.add('text-nexusRed', 'border-nexusRed/50');
+                btn.classList.remove('text-slate-300');
+            } else {
+                icon.className = 'fa-regular fa-heart text-nexusRed';
+                btn.classList.remove('text-nexusRed', 'border-nexusRed/50');
+                btn.classList.add('text-slate-300');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', renderCards);
+    </script>
+
+    <!-- Supabase navbar authentication: keep in sync with index.html -->
+    <script type="module">
+        import { supabase } from "./supabase-config.js";
+
+        const userArea = document.getElementById("userArea");
+
+        async function updateNavbar() {
+            if (!userArea) return;
+            try {
+                const { data: { user }, error: userError } = await supabase.auth.getUser();
+                if (userError) throw userError;
+                if (!user) return; // Keep the existing LOGIN / SIGN UP links.
+
+                let profile = null;
+                try {
+                    const { data } = await supabase
+                        .from("profiles")
+                        .select("username")
+                        .eq("id", user.id)
+                        .single();
+                    profile = data;
+                } catch (profileError) {
+                    console.warn("Could not load profile username; using account metadata.", profileError);
+                }
+
+                const username = profile?.username || user.user_metadata?.username || "Player";
+                userArea.replaceChildren();
+
+                const name = document.createElement("span");
+                name.className = "text-xs text-white font-bold";
+                name.textContent = username;
+
+                const logout = document.createElement("button");
+                logout.type = "button";
+                logout.className = "bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg text-xs font-bold";
+                logout.textContent = "LOGOUT";
+                logout.addEventListener("click", async () => {
+                    logout.disabled = true;
+                    try {
+                        const { error } = await supabase.auth.signOut();
+                        if (error) throw error;
+                        window.location.href = "/login.html";
+                    } catch (error) {
+                        console.error("Logout failed:", error);
+                        alert(error?.message || "Logout failed. Please try again.");
+                        logout.disabled = false;
+                    }
+                });
+
+                userArea.append(name, logout);
+            } catch (error) {
+                // Leave LOGIN / SIGN UP visible if auth cannot be checked.
+                console.error("Could not check the current login session:", error);
+            }
+        }
+
+        updateNavbar();
+    </script>
+
+
+
+
+    <!-- Streak dashboard overlay -->
+    <div id="streakOverlay" class="nexus-streak-overlay" hidden>
+      <section class="nexus-streak-panel" role="dialog" aria-modal="true" aria-labelledby="streakHeading">
+        <div class="nexus-streak-head">
+          <div><p class="nexus-streak-eyebrow">NEXUSPLAY / PLAYER REWARDS</p><h2 id="streakHeading">YOUR <span>STREAK</span></h2></div>
+          <button id="streakClose" type="button" aria-label="Close streak dashboard"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="nexus-streak-hero"><i class="fa-solid fa-fire"></i><strong><span id="streakCurrent">0</span> DAYS</strong><p id="streakMessage">Launch a game to ignite your streak.</p></div>
+        <div class="nexus-streak-stats"><div><span>CURRENT STREAK</span><strong id="streakCurrentSmall">0</strong></div><div><span>PERSONAL BEST</span><strong id="streakBest">0</strong></div></div>
+        <h3>THIS WEEK <span>MON — SUN</span></h3><div id="streakWeek" class="nexus-streak-week"></div>
+        <h3>STREAK MILESTONES</h3><div id="streakMilestones" class="nexus-streak-milestones"></div>
+        <p id="streakError" class="nexus-streak-error" role="status"></p>
+        <p class="nexus-streak-footnote">One tracked game launch per day counts toward your streak (Pakistan time). External gameplay itself cannot be verified.</p>
+      </section>
+    </div>
+
+    <!-- JavaScript Data & Logic -->
+
+    <script type="module" src="streak.js"></script>
+</body>
+</html>
